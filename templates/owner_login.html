@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Owner Login | CleanCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="booking-container">
+
+        <h1>CleanCare Owner Login</h1>
+
+        <p>Only the authorized owner can access the dashboard.</p>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="/owner-login">
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit" class="booking-btn">
+                Owner Login
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/">
+            ← Back to CleanCare Website
+        </a>
+
+    </div>
+
+</body>
+</html>

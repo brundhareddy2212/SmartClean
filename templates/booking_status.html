@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Booking Status - CleanCare Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h1>Check Booking Status</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('booking_status') }}">
+        <label for="booking_id">Booking Reference Number:</label>
+        <input
+            type="text"
+            id="booking_id"
+            name="booking_id"
+            required
+            inputmode="numeric"
+            placeholder="Enter your booking number"
+        >
+        <button type="submit" name="action" value="check">
+            Check Status
+        </button>
+    </form>
+
+    {% if booking %}
+        <hr>
+        <h2>Booking Details</h2>
+        <p><strong>Booking Reference:</strong> #{{ booking[0] }}</p>
+        <p><strong>Status:</strong> {{ booking[1] }}</p>
+
+        {% if booking[1] == 'Pending' %}
+            <form method="POST"
+                  action="{{ url_for('booking_status') }}"
+                  onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                <input type="hidden" name="booking_id" value="{{ booking[0] }}">
+                <button type="submit" name="action" value="cancel">
+                    Cancel Booking
+                </button>
+            </form>
+        {% elif booking[1] == 'Accepted' %}
+            <p>Cancellation is not allowed after the owner accepts your booking.</p>
+        {% elif booking[1] == 'Cancelled' %}
+            <p>This booking has already been cancelled.</p>
+        {% elif booking[1] == 'Rejected' %}
+            <p>This booking was rejected by the owner.</p>
+        {% elif booking[1] == 'Completed' %}
+            <p>This booking is completed.</p>
+        {% endif %}
+    {% endif %}
+
+    <p><a href="{{ url_for('home') }}">Back to Home</a></p>
+
+</body>
+</html>

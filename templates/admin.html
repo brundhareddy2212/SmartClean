@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Admin Dashboard - CleanCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        body {
+            background: #f4f7f8;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .admin-container h1 {
+            color: #123b52;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .booking-card h2 {
+            color: #123b52;
+        }
+
+        .booking-card p {
+            line-height: 1.6;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .pending {
+            color: orange;
+        }
+
+        .accepted {
+            color: green;
+        }
+
+        .rejected {
+            color: red;
+        }
+
+        .admin-buttons {
+            margin-top: 20px;
+        }
+        .accept-btn,
+        .reject-btn,
+        .delete-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            margin-right: 10px;
+            font-size: 15px;
+        }
+        .accept-btn {
+            background: #18a999;
+        }
+
+
+        .reject-btn {
+            background: #d9534f;
+        }
+        .delete-btn {
+            background: #b02a37;
+        }
+        .accept-btn:hover,
+        .reject-btn:hover,
+        .delete-btn:hover {
+            opacity: 0.85;
+        }
+
+        .back-link {
+            color: #123b52;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <h1>CleanCare Owner Dashboard</h1>
+
+    <p>View and manage customer cleaning service bookings.</p>
+
+    <hr>
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+        <div class="booking-card">
+
+            <h2>Booking #{{ booking['id'] }}</h2>
+
+            <p>
+                <strong>Customer Name:</strong>
+                {{ booking['name'] }}
+            </p>
+
+            <p>
+                <strong>Mobile:</strong>
+                {{ booking['mobile'] }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ booking['email'] }}
+            </p>
+
+            <p>
+                <strong>Service:</strong>
+                {{ booking['service'] }}
+            </p>
+
+            <p>
+                <strong>Address:</strong>
+                {{ booking['address'] }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ booking['date'] }}
+            </p>
+
+            <p>
+                <strong>Time:</strong>
+                {{ booking['time'] }}
+            </p>
+
+            <p>
+                <strong>Area:</strong>
+                {{ booking['area'] }}
+            </p>
+
+            <p>
+                <strong>Requirements:</strong>
+                {{ booking['requirements'] }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+
+                {% if booking['status'] == 'Pending' %}
+
+                    <span class="status pending">
+                        Pending
+                    </span>
+
+                {% elif booking['status'] == 'Accepted' %}
+
+                    <span class="status accepted">
+                        Accepted
+                    </span>
+
+                {% elif booking['status'] == 'Rejected' %}
+
+                    <span class="status rejected">
+                        Rejected
+                    </span>
+
+                {% endif %}
+
+            </p>
+
+
+            {% if booking['status'] == 'Pending' %}
+
+            <div class="admin-buttons">
+
+                <a href="/admin/accept/{{ booking['id'] }}">
+                    <button class="accept-btn">
+                        Accept
+                    </button>
+                </a>
+
+                <a href="/admin/reject/{{ booking['id'] }}">
+                    <button class="reject-btn">
+                        Reject
+                    </button>
+                </a>
+
+            </div>
+            
+            {% else %}
+
+            <p>
+                <strong>This booking has already been processed.</strong>
+            </p>
+            {% endif %}
+            <div class="admin-buttons">
+                <form method="POST"
+                action="{{ url_for('delete_booking', booking_id=booking['id']) }}"
+                onsubmit="return confirm('Are you sure you want to permanently delete booking #{{ booking['id'] }}?');"
+                style="display: inline;">
+
+        <button type="submit" class="delete-btn">
+            Delete Booking
+        </button>
+
+    </form>
+
+</div>
+
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="booking-card">
+
+            <h2>No bookings yet.</h2>
+
+            <p>
+                New customer booking requests will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <br>
+
+    <a class="back-link" href="/">
+        ← Back to CleanCare Website
+    </a>
+
+</div>
+
+</body>
+</html>
