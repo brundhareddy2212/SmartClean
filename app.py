@@ -3,8 +3,12 @@ import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = "cleancare-owner-secret-key"
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
+
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 # -----------------------------
 # DATABASE
